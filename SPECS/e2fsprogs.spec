@@ -1,17 +1,23 @@
 Summary: Utilities for managing ext2, ext3, and ext4 filesystems
 Name: e2fsprogs
-Version: 1.42.8
-Release: 2%{?dist}
+Version: 1.42.9
+Release: 4%{?dist}
 
 # License tags based on COPYING file distinctions for various components
 License: GPLv2
 Group: System Environment/Base
-Source0: http://downloads.sourceforge.net/%{name}/%{name}-%{version}.tar.gz
+Source0: https://www.kernel.org/pub/linux/kernel/people/tytso/%{name}/v%{version}/%{name}-%{version}.tar.xz
 Source1: ext2_types-wrapper.h
 Source2: e2fsck.conf
 
 Patch1: e2fsprogs-1.40.4-sb_feature_check_ignore.patch
-Patch2: e2fsprogs-1.42.8-f_extent_oobounds.patch
+Patch2: e2fsprogs-1.42.9-set-pointer-to-NULL-after-ext2fs_free.patch
+Patch3: e2fsprogs-1.42.9-mke2fs-clean-up-kernel-version-tests.patch
+Patch4: e2fsprogs-1.42.9-add-revision-to-the-is_before_linux_ver.patch
+Patch5: e2fsprogs-1.42.9-enable-lazy_itable_init-on-newer-kernel-by-default.patch
+Patch6: e2fsprogs-1.42.9-enable-64bit-feature-by-default.patch
+Patch7: e2fsprogs-1.42.9-disable-resize_inode-feature-if-64bit-feature-is-enabled.patch
+Patch8: e2fsprogs-1.42.9-no-ppc-altivec.patch
 
 Url: http://e2fsprogs.sourceforge.net/
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
@@ -151,14 +157,34 @@ It was originally inspired by the Multics SubSystem library.
 # mildly unsafe but 'til I get something better, avoid full fsck
 # after an selinux install...
 %patch1 -p1 -b .featurecheck
-# Fix a regression test
+# fix use after free after calling ext2fs_free()
 %patch2 -p1
+# clean up kernel version tests
+%patch3 -p1
+# Add revision to the is_before_linux_ver()
+%patch4 -p1
+# Enable lazy_itable_ini by defula on newer kernel even if ext4 module
+# is not loaded
+%patch5 -p1
+# Enable 64bit by default
+%patch6 -p1
+# Disable resize_inode when 64bit feature is enabled
+%patch7 -p1
+# Disable some instructions on ppc build of libext2fs; see bug #1074604
+# and e2fsprogs-1.42.9-no-ppc-altivec.patch
+%patch8 -p1 -b .noaltivec
 
 %build
 %configure --enable-elf-shlibs --enable-nls --disable-uuidd --disable-fsck \
 	   --disable-e2initrd-helper --disable-libblkid --disable-libuuid \
 	   --with-root-prefix=/usr
-make %{?_smp_mflags}
+# Disable some instructions on ppc build of libext2fs; see bug #1074604
+# and e2fsprogs-1.42.9-no-ppc-altivec.patch
+%ifarch ppc
+make V=1 %{?_smp_mflags} PPC_NO_ALTIVEC=1
+%else
+make V=1 %{?_smp_mflags}
+%endif
 
 %install
 rm -rf %{buildroot}
@@ -186,13 +212,13 @@ install -p -m 644 %{SOURCE2} %{buildroot}/etc/e2fsck.conf
 %check
 # XXX ERS Hack for now; this bug has existed for a while,
 # i.e. it is not a regression in this release, but there
-# is no fix yet, and we need to get this package building
-# for RHEL7.  See Bug 987133 - resize2fs tests failing on ppc, s390
-rm -rf tests/r_1024_small_bg*
-rm -rf tests/r_64bit_big_expand*
-rm -rf tests/r_bigalloc_big_expand*
-rm -rf tests/r_ext4_big_expand*
-
+# is no fix yet, and we need to get this package building.
+# See Bug 987133 - resize2fs tests failing on ppc, s390
+# ERS 2 Jan 2014 - re-enable for now and see how this goes
+#rm -rf tests/r_1024_small_bg*
+#rm -rf tests/r_64bit_big_expand*
+#rm -rf tests/r_bigalloc_big_expand*
+#rm -rf tests/r_ext4_big_expand*
 make check
 
 %clean
@@ -235,25 +261,28 @@ exit 0
 %{_sbindir}/fsck.ext2
 %{_sbindir}/fsck.ext3
 %{_sbindir}/fsck.ext4
-%{_sbindir}/fsck.ext4dev
 %{_sbindir}/logsave
 %{_sbindir}/mke2fs
 %{_sbindir}/mkfs.ext2
 %{_sbindir}/mkfs.ext3
 %{_sbindir}/mkfs.ext4
-%{_sbindir}/mkfs.ext4dev
 %{_sbindir}/resize2fs
 %{_sbindir}/tune2fs
 %{_sbindir}/filefrag
 %{_sbindir}/e2freefrag
 %{_sbindir}/e4defrag
 %{_sbindir}/mklost+found
+%exclude %{_sbindir}/fsck.ext4dev
+%exclude %{_sbindir}/mkfs.ext4dev
 
 %{_bindir}/chattr
 %{_bindir}/lsattr
 %{_mandir}/man1/chattr.1*
 %{_mandir}/man1/lsattr.1*
 
+%{_mandir}/man5/ext2.5*
+%{_mandir}/man5/ext3.5*
+%{_mandir}/man5/ext4.5*
 %{_mandir}/man5/e2fsck.conf.5*
 %{_mandir}/man5/mke2fs.conf.5*
 
@@ -267,7 +296,6 @@ exit 0
 %{_mandir}/man8/fsck.ext2.8*
 %{_mandir}/man8/fsck.ext3.8*
 %{_mandir}/man8/fsck.ext4.8*
-%{_mandir}/man8/fsck.ext4dev.8*
 %{_mandir}/man8/e2image.8*
 %{_mandir}/man8/e2label.8*
 %{_mandir}/man8/e2undo.8*
@@ -276,10 +304,11 @@ exit 0
 %{_mandir}/man8/mkfs.ext2.8*
 %{_mandir}/man8/mkfs.ext3.8*
 %{_mandir}/man8/mkfs.ext4.8*
-%{_mandir}/man8/mkfs.ext4dev.8*
 %{_mandir}/man8/mklost+found.8*
 %{_mandir}/man8/resize2fs.8*
 %{_mandir}/man8/tune2fs.8*
+%exclude %{_mandir}/man8/fsck.ext4dev.8*
+%exclude %{_mandir}/man8/mkfs.ext4dev.8*
 
 %files libs
 %defattr(-,root,root)
@@ -336,6 +365,26 @@ exit 0
 %{_libdir}/pkgconfig/ss.pc
 
 %changelog
+* Tue Mar 11 2014 Lukas Czerner <lczerner@redhat.com> - 1.42.9-4
+- Fix posisble use after free in some error paths (#997982)
+- Enable lazy_itable_init even if ext4 module is not loaded (#1071909)
+- Remove any ocurence of ext4dev and test_fs from e2fsprogs (#1063801)
+- Allow to resize ext4 file system past 16TB (#982871)
+- Disable altivec instructions for libext2fs on ppc (#1074604)
+
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 1.42.9-3
+- Mass rebuild 2014-01-24
+
+* Mon Jan 20 2014 Eric Sandeen <sandeen@redhat.com> 1.42.9-2
+- Fix Source0 URL
+
+* Thu Jan 01 2014 Eric Sandeen <sandeen@redhat.com> 1.42.9-1
+- New upstream release (#1051588)
+- Re-enable disabled tests for now
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 1.42.8-3
+- Mass rebuild 2013-12-27
+
 * Fri Jul 19 2013 Stef walter <stefw@redhat.com> 1.42.8-2
 - Interpackage dependencies should be for same arch (#986428)
 
