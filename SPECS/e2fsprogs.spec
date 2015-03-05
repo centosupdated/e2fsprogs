@@ -1,7 +1,7 @@
 Summary: Utilities for managing ext2, ext3, and ext4 filesystems
 Name: e2fsprogs
 Version: 1.42.9
-Release: 4%{?dist}
+Release: 7%{?dist}
 
 # License tags based on COPYING file distinctions for various components
 License: GPLv2
@@ -18,6 +18,14 @@ Patch5: e2fsprogs-1.42.9-enable-lazy_itable_init-on-newer-kernel-by-default.patc
 Patch6: e2fsprogs-1.42.9-enable-64bit-feature-by-default.patch
 Patch7: e2fsprogs-1.42.9-disable-resize_inode-feature-if-64bit-feature-is-enabled.patch
 Patch8: e2fsprogs-1.42.9-no-ppc-altivec.patch
+Patch9: e2fsprogs-1.42.9-resize2fs-fs-with-errors.patch
+Patch10: e2fsprogs-1.42.9-chattr-manpage-j-update.patch
+Patch11: e2fsprogs-1.42.9-chattr-manpage-reorder.patch
+Patch12: e2fsprogs-1.42.9-chattr-manpage-update.patch
+Patch13: e2fsprogs-1.42.9-ext4-manpage-add-mountopts.patch
+Patch14: e2fsprogs-1.42.9-ext4-manpage-add-attrs.patch
+Patch15: e2fsprogs-1.42.9-fix-endian-handling-of-ext3_extent_header.patch
+Patch16: e2fsprogs-1.42.9-dont-require-fsck-for-resize-p.patch
 
 Url: http://e2fsprogs.sourceforge.net/
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
@@ -173,6 +181,16 @@ It was originally inspired by the Multics SubSystem library.
 # Disable some instructions on ppc build of libext2fs; see bug #1074604
 # and e2fsprogs-1.42.9-no-ppc-altivec.patch
 %patch8 -p1 -b .noaltivec
+# Don't calc minimum resize2fs size on fs with errors
+%patch9 -p1
+# Various updates to attr-related manpages
+%patch10 -p1
+%patch11 -p1
+%patch12 -p1
+%patch13 -p1
+%patch14 -p1
+%patch15 -p1
+%patch16 -p1
 
 %build
 %configure --enable-elf-shlibs --enable-nls --disable-uuidd --disable-fsck \
@@ -210,15 +228,6 @@ install -p -m 644 %{SOURCE2} %{buildroot}/etc/e2fsck.conf
 %find_lang %{name}
 
 %check
-# XXX ERS Hack for now; this bug has existed for a while,
-# i.e. it is not a regression in this release, but there
-# is no fix yet, and we need to get this package building.
-# See Bug 987133 - resize2fs tests failing on ppc, s390
-# ERS 2 Jan 2014 - re-enable for now and see how this goes
-#rm -rf tests/r_1024_small_bg*
-#rm -rf tests/r_64bit_big_expand*
-#rm -rf tests/r_bigalloc_big_expand*
-#rm -rf tests/r_ext4_big_expand*
 make check
 
 %clean
@@ -365,6 +374,16 @@ exit 0
 %{_libdir}/pkgconfig/ss.pc
 
 %changelog
+* Wed Jan 21 2015 Eric Sandeen <sandeen@redhat.com> 1.42.9-7
+- Don't require e2fsck for resize2fs -P (#1183492)
+
+* Fri Oct 24 2014 Eric Sandeen <sandeen@redhat.com> 1.42.9-6
+- Fix endian bug in extent code (#1081836)
+
+* Fri Sep 19 2014 Eric Sandeen <sandeen@redhat.com> 1.42.9-5
+- Various manpage updates for chattr and mount (#1053885)
+- Fix resize2fs -P hang on corrupted filesystems (#1104612)
+
 * Tue Mar 11 2014 Lukas Czerner <lczerner@redhat.com> - 1.42.9-4
 - Fix posisble use after free in some error paths (#997982)
 - Enable lazy_itable_init even if ext4 module is not loaded (#1071909)
