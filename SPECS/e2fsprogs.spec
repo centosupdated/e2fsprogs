@@ -1,7 +1,7 @@
 Summary: Utilities for managing ext2, ext3, and ext4 filesystems
 Name: e2fsprogs
 Version: 1.42.9
-Release: 9%{?dist}
+Release: 10%{?dist}
 
 # License tags based on COPYING file distinctions for various components
 License: GPLv2
@@ -32,6 +32,8 @@ Patch19: e2fsprogs-1.42.9-mkfs-revision-too-high.patch
 Patch20: e2fsprogs-1.42.9-libext2fs-avoid-buffer-overflow.patch
 Patch21: e2fsprogs-1.42.9-libext2fs-buffer-overflow-closefs.patch
 Patch22: e2fsprogs-1.42.9-resize2fs-clear-uninit-BG.patch
+Patch23: e2fsprogs-1.43.3-libext2fs-don-t-ignore-fsync-errors.patch
+Patch24: e2fsprogs-1.42.10-Fix-nroff-macro-issue-in-chattr-man-page.patch
 
 Url: http://e2fsprogs.sourceforge.net/
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
@@ -203,6 +205,8 @@ It was originally inspired by the Multics SubSystem library.
 %patch20 -p1
 %patch21 -p1
 %patch22 -p1
+%patch23 -p1
+%patch24 -p1
 
 %build
 %configure --enable-elf-shlibs --enable-nls --disable-uuidd --disable-fsck \
@@ -390,6 +394,10 @@ exit 0
 %{_libdir}/pkgconfig/ss.pc
 
 %changelog
+* Thu Mar 16 2017 Lukas Czerner <lczerner@redhat.com> 1.42.9-10
+- libext2fs: don't ignore fsync errors (#1405049)
+- Fix nroff macro issue in chattr man page (#1429213)
+
 * Mon Jun 13 2016 Eric Sandeen <sandeen@redhat.com> 1.42.9-9
 - resize2fs: clear uninit BG if allocating from new group (#1262498)
 
