@@ -1,7 +1,7 @@
 Summary: Utilities for managing ext2, ext3, and ext4 filesystems
 Name: e2fsprogs
 Version: 1.42.9
-Release: 10%{?dist}
+Release: 11%{?dist}
 
 # License tags based on COPYING file distinctions for various components
 License: GPLv2
@@ -34,6 +34,8 @@ Patch21: e2fsprogs-1.42.9-libext2fs-buffer-overflow-closefs.patch
 Patch22: e2fsprogs-1.42.9-resize2fs-clear-uninit-BG.patch
 Patch23: e2fsprogs-1.43.3-libext2fs-don-t-ignore-fsync-errors.patch
 Patch24: e2fsprogs-1.42.10-Fix-nroff-macro-issue-in-chattr-man-page.patch
+Patch25: e2fsprogs-1.43.6-libext2fs-skip-start_blk-adjustment-when-stride-and-.patch
+Patch26: e2fsprogs-1.43.4-tune2fs-edit-dire-warning-about-check-intervals.patch
 
 Url: http://e2fsprogs.sourceforge.net/
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
@@ -207,6 +209,8 @@ It was originally inspired by the Multics SubSystem library.
 %patch22 -p1
 %patch23 -p1
 %patch24 -p1
+%patch25 -p1
+%patch26 -p1
 
 %build
 %configure --enable-elf-shlibs --enable-nls --disable-uuidd --disable-fsck \
@@ -394,6 +398,10 @@ exit 0
 %{_libdir}/pkgconfig/ss.pc
 
 %changelog
+* Tue Nov 14 2017 Lukas Czerner <lczerner@redhat.com> 1.42.9-11
+- libext2fs: skip start_blk adjustment when stride and flex_bg is set (#1503969)
+- tune2fs: edit dire warning about check intervals (#1433233)
+
 * Thu Mar 16 2017 Lukas Czerner <lczerner@redhat.com> 1.42.9-10
 - libext2fs: don't ignore fsync errors (#1405049)
 - Fix nroff macro issue in chattr man page (#1429213)
