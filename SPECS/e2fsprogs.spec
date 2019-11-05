@@ -1,13 +1,12 @@
 Summary: Utilities for managing ext2, ext3, and ext4 file systems
 Name: e2fsprogs
-Version: 1.44.3
-Release: 2%{?dist}
+Version: 1.44.6
+Release: 3%{?dist}
 
 # License tags based on COPYING file distinctions for various components
 License: GPLv2
 Group: System Environment/Base
 Source0: https://www.kernel.org/pub/linux/kernel/people/tytso/%{name}/v%{version}/%{name}-%{version}.tar.xz
-Source1: tests-f_resize_inode_meta_bg-image.gz
 
 Url: http://e2fsprogs.sourceforge.net/
 Requires: e2fsprogs-libs%{?_isa} = %{version}-%{release}
@@ -28,16 +27,15 @@ BuildRequires: libuuid-devel
 BuildRequires: gettext
 BuildRequires: multilib-rpm-config
 
-Patch0: e2fsprogs-1.44.4-resize2fs-Remove-the-real-kilobytes-rant-from-man-pa.patch
-Patch1: e2fsprogs-1.44.4-debugfs-fix-ncheck-so-it-handles-hard-links-correctl.patch
-Patch2: e2fsprogs-1.44.4-e2fsck-remove-resize-inode-if-both-resize_inode-and-.patch
-Patch3: e2fsprogs-1.44.4-remove-unused-datarootdir.patch
-Patch4: e2fsprogs-1.44.4-e2fsck-fix-fd-leak-in-reserve_stdio_fds.patch
-Patch5: e2fsprogs-1.44.4-tests-e2fsck-must-be-able-fix-fs-with-resize_inode-a.patch
-Patch6: e2fsprogs-1.44.4-tests-mke2fs-must-not-create-fs-with-resize_inode-an.patch
-Patch7: e2fsprogs-1.44.4-po-update-da.po-from-translationproject.org.patch
-Patch8: e2fsprogs-1.44.4-po-update-es.po-from-translationproject.org.patch
-Patch9: e2fsprogs-1.44.4-po-update-sv.po-from-translationproject.org.patch
+Patch0: e2fsprogs-1.44.6-libext2fs-add-ext2fs_-read-write-_inode2.patch
+Patch1: e2fsprogs-1.44.6-debugfs-fix-set_inode_field-so-it-can-set-the-checks.patch
+Patch2: e2fsprogs-1.44.6-e2image-add-b-and-B-options-to-specify-where-to-find.patch
+Patch3: e2fsprogs-1.44.6-debugfs-fix-printing-of-xattrs-with-ea_in_inode-valu.patch
+Patch4: e2fsprogs-1.44.6-debugfs-remove-unused-variable-tmp_inode.patch
+Patch5: e2fsprogs-1.44.6-libext2fs-remove-unused-variable-old_flags.patch
+Patch6: e2fsprogs-1.44.6-e2fsck-check-and-fix-tails-of-all-bitmap-blocks.patch
+Patch7: e2fsprogs-1.44.6-e2fsck-remove-an-potentially-ambiguous-dangling-else.patch
+Patch8: e2fsprogs-1.44.6-mke2fs-accept-the-english-yes-character-to-the-proce.patch
 
 %description
 The e2fsprogs package contains a number of utilities for creating,
@@ -165,10 +163,6 @@ It was originally inspired by the Multics SubSystem library.
 %patch6 -p1
 %patch7 -p1
 %patch8 -p1
-%patch9 -p1
-
-# Copy the image for the f_resize_inode_meta_bg test
-cp %{SOURCE1} tests/f_resize_inode_meta_bg/image.gz
 
 %build
 %configure CFLAGS="$RPM_OPT_FLAGS -fno-strict-aliasing" \
@@ -216,7 +210,7 @@ exit 0
 %postun -n libss -p /sbin/ldconfig
 
 %files -f %{name}.lang
-%doc README RELEASE-NOTES
+%doc README
 %{!?_licensedir:%global license %%doc}
 
 %config(noreplace) /etc/mke2fs.conf
@@ -331,6 +325,18 @@ exit 0
 %{_libdir}/pkgconfig/ss.pc
 
 %changelog
+* Wed May 29 2019 Lukas Czerner <lczerner@redhat.com> 1.44.6-3
+- Backport fixes from 1.45.2 (#1714927)
+- Fix errors in rpmdiff (#1714923)
+
+* Wed May 15 2019 Lukas Czerner <lczerner@redhat.com> 1.44.6-2
+- Backport fixes from 1.45.1
+
+* Tue Apr 2 2019 Lukas Czerner <lczerner@redhat.com> 1.44.6-1
+- Rebase to the release 1.44.6 (#1695147)
+- Backport fixes from 1.45.0
+- Add gating.yaml (#1679654)
+
 * Fri Dec 14 2018 Lukas Czerner <lczerner@redhat.com> 1.44.3-2
 - Backport fixes from upstream version 1.44.4 (#1659526)
 
