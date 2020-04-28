@@ -1,6 +1,6 @@
 Summary: Utilities for managing ext2, ext3, and ext4 file systems
 Name: e2fsprogs
-Version: 1.44.6
+Version: 1.45.4
 Release: 3%{?dist}
 
 # License tags based on COPYING file distinctions for various components
@@ -27,15 +27,25 @@ BuildRequires: libuuid-devel
 BuildRequires: gettext
 BuildRequires: multilib-rpm-config
 
-Patch0: e2fsprogs-1.44.6-libext2fs-add-ext2fs_-read-write-_inode2.patch
-Patch1: e2fsprogs-1.44.6-debugfs-fix-set_inode_field-so-it-can-set-the-checks.patch
-Patch2: e2fsprogs-1.44.6-e2image-add-b-and-B-options-to-specify-where-to-find.patch
-Patch3: e2fsprogs-1.44.6-debugfs-fix-printing-of-xattrs-with-ea_in_inode-valu.patch
-Patch4: e2fsprogs-1.44.6-debugfs-remove-unused-variable-tmp_inode.patch
-Patch5: e2fsprogs-1.44.6-libext2fs-remove-unused-variable-old_flags.patch
-Patch6: e2fsprogs-1.44.6-e2fsck-check-and-fix-tails-of-all-bitmap-blocks.patch
-Patch7: e2fsprogs-1.44.6-e2fsck-remove-an-potentially-ambiguous-dangling-else.patch
-Patch8: e2fsprogs-1.44.6-mke2fs-accept-the-english-yes-character-to-the-proce.patch
+Patch0: e2fsprogs-1.45.4-Makefile.in-Disable-e2scrub.patch
+Patch1: e2fsprogs-1.45.4-mke2fs.conf-Disable-fname_encoding-feature.patch
+Patch2: e2fsprogs-1.45.4-Revert-fuse2fs-install-fuse2fs-in-usr-bin-instead-of.patch
+Patch3: e2fsprogs-1.45.4-mke2fs.conf-Introduce-rhel6-and-rhel7-fs_type.patch
+Patch4: e2fsprogs-1.45.4-man-Add-note-about-RHEL8-supported-features-and-moun.patch
+Patch5: e2fsprogs-1.45.5-libext2fs-fix-bug-when-reading-or-writing-more-than-.patch
+Patch6: e2fsprogs-1.45.5-libext2fs-fix-UBSan-when-updating-an-inline_data-fil.patch
+Patch7: e2fsprogs-1.45.5-Fix-UBSan-when-shifting-1LL-63.patch
+Patch8: e2fsprogs-1.45.5-libext2fs-properly-free-the-bitmaps-in-read_bitmap-s.patch
+Patch9: e2fsprogs-1.45.5-libext2fs-verify-the-block-numbers-for-the-allocatio.patch
+Patch10: e2fsprogs-1.45.5-tune2fs-prohibit-toggling-uninit_bg-on-live-filesyst.patch
+Patch11: e2fsprogs-1.45.5-e2fsck-abort-if-there-is-a-corrupted-directory-block.patch
+Patch12: e2fsprogs-1.45.5-e2fsck-don-t-try-to-rehash-a-deleted-directory.patch
+Patch13: e2fsprogs-1.45.5-e2fsck-fix-use-after-free-in-calculate_tree.patch
+Patch14: e2fsprogs-1.45.5-e2fsck-don-t-check-for-future-superblock-times-if-ch.patch
+Patch15: e2fsprogs-1.45.5-Revert-libext2fs-revamp-bitmap-types-to-fix-LTO-warn.patch
+Patch16: e2fsprogs-1.45.5-Revert-libext2fs-hide-struct-ext2fs_hashmap-as-an-in.patch
+Patch17: e2fsprogs-1.45.5-ext2fs-fix-ABI-change-in-the-struct_ext2_filsys-stru.patch
+Patch18: e2fsprogs-1.45.5-e2fsck-fix-to-return-ENOMEM-in-alloc_size_dir.patch
 
 %description
 The e2fsprogs package contains a number of utilities for creating,
@@ -163,6 +173,16 @@ It was originally inspired by the Multics SubSystem library.
 %patch6 -p1
 %patch7 -p1
 %patch8 -p1
+%patch9 -p1
+%patch10 -p1
+%patch11 -p1
+%patch12 -p1
+%patch13 -p1
+%patch14 -p1
+%patch15 -p1
+%patch16 -p1
+%patch17 -p1
+%patch18 -p1
 
 %build
 %configure CFLAGS="$RPM_OPT_FLAGS -fno-strict-aliasing" \
@@ -325,6 +345,18 @@ exit 0
 %{_libdir}/pkgconfig/ss.pc
 
 %changelog
+* Tue Jan 14 2020 Lukas Czerner <lczerner@redhat.com> 1.45.4-3
+- Fix clang warning introduced in previous release (#1783777)
+
+* Tue Jan 14 2020 Lukas Czerner <lczerner@redhat.com> 1.45.4-2
+- Fix ABI breakage introduced in previous release (#1783777)
+
+* Sun Dec 15 2019 Lukas Czerner <lczerner@redhat.com> 1.45.4-1
+- Rebase to the release 1.45.4 (#1783777)
+- provide rhel6/7 compatible fs_type in mke2fs.conf (#1780279)
+- fix crafted ext4 partition leads to out-of-bounds write (#1768709)
+- include note about supported rhel8 features and options (#1788573)
+
 * Wed May 29 2019 Lukas Czerner <lczerner@redhat.com> 1.44.6-3
 - Backport fixes from 1.45.2 (#1714927)
 - Fix errors in rpmdiff (#1714923)
