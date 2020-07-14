@@ -1,7 +1,7 @@
-From bb566b0efe6179a1aa2dac6e3c05a12f59eac8a3 Mon Sep 17 00:00:00 2001
+From 06116f6d053e398d13634df911bcb105d0fb2416 Mon Sep 17 00:00:00 2001
 From: Lukas Czerner <lczerner@redhat.com>
 Date: Sun, 15 Dec 2019 12:42:28 +0100
-Subject: [PATCH 2/2] Makefile.in: Disable e2scrub
+Subject: [PATCH 1/7] Makefile.in: Disable e2scrub
 
 e2scrub system is still new and we're not ready to support it yet, so
 just disbale it and not even build it.
@@ -34,5 +34,5 @@ index b951c017..34e2048d 100644
  SUBDIRS=util $(LIB_SUBDIRS) $(PROG_SUBDIRS) tests
  
 -- 
-2.21.0
+2.21.3
 

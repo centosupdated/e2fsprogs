@@ -1,7 +1,8 @@
-From 687ba50f6dde0b753870fcd62be5ef30c75bb38f Mon Sep 17 00:00:00 2001
+From 9039cf5c5da439f6c65435c0a2b9ae16989940e1 Mon Sep 17 00:00:00 2001
 From: Lukas Czerner <lczerner@redhat.com>
 Date: Tue, 14 Jan 2020 20:56:41 +0100
-Subject: [PATCH] ext2fs: fix ABI change in the struct_ext2_filsys structure
+Subject: [PATCH 7/7] ext2fs: fix ABI change in the struct_ext2_filsys
+ structure
 
 Upstream increased size of the struct_ext2_filsys structure by adding
 new encoding member. However this represents ABI breakage within a major
@@ -14,7 +15,7 @@ Signed-off-by: Lukas Czerner <lczerner@redhat.com>
  1 file changed, 8 insertions(+), 3 deletions(-)
 
 diff --git a/lib/ext2fs/ext2fs.h b/lib/ext2fs/ext2fs.h
-index c50a67cf..5bb9133a 100644
+index ba83534c..32c75171 100644
 --- a/lib/ext2fs/ext2fs.h
 +++ b/lib/ext2fs/ext2fs.h
 @@ -250,10 +250,17 @@ struct struct_ext2_filsys {
@@ -46,5 +47,5 @@ index c50a67cf..5bb9133a 100644
  
  #if EXT2_FLAT_INCLUDES
 -- 
-2.21.1
+2.21.3
 
