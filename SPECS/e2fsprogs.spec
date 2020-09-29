@@ -1,7 +1,7 @@
 Summary: Utilities for managing ext2, ext3, and ext4 filesystems
 Name: e2fsprogs
 Version: 1.42.9
-Release: 17%{?dist}
+Release: 19%{?dist}
 
 # License tags based on COPYING file distinctions for various components
 License: GPLv2
@@ -9,6 +9,8 @@ Group: System Environment/Base
 Source0: https://www.kernel.org/pub/linux/kernel/people/tytso/%{name}/v%{version}/%{name}-%{version}.tar.xz
 Source1: ext2_types-wrapper.h
 Source2: e2fsck.conf
+# Test image for f_first_meta_bg_too_big test
+Source3: image.gz
 
 Patch1: e2fsprogs-1.40.4-sb_feature_check_ignore.patch
 Patch2: e2fsprogs-1.42.9-set-pointer-to-NULL-after-ext2fs_free.patch
@@ -60,6 +62,18 @@ Patch47: e2fsprogs-1.42.9-14-Clarify-how-the-description-of-the-dir_nlink-featur
 Patch48: e2fsprogs-1.42.9-14-e2fsck-set-dir_nlink-feature-if-large-dir-exists.patch
 Patch49: e2fsprogs-1.42.11-e2fsck-free-ctx-fs-not-fs-at-the-end-of-fsck.patch
 Patch50: e2fsprogs-1.42.9-resize2fs-fix-resizing-large-file-systems-when-block.patch
+Patch51: e2fsprogs-1.42.9-e2fsck-abort-if-there-is-a-corrupted-directory-block.patch
+Patch52: e2fsprogs-1.42.9-e2fsck-don-t-try-to-rehash-a-deleted-directory.patch
+Patch53: e2fsprogs-1.42.9-libsupport-add-checks-to-prevent-buffer-overrun-bugs.patch
+Patch54: e2fsprogs-1.42.9-e2image-fix-metadata-image-handling-on-big-endian-sy.patch
+Patch55: e2fsprogs-1.42.9-Fix-typo-in-the-ext4-5-man-page.patch
+Patch56: e2fsprogs-1.42.9-mke2fs.conf-Introduce-rhel6-fs_type.patch
+Patch57: e2fsprogs-1.42.9-e2fsck-clarify-overflow-link-count-error-message.patch
+Patch58: e2fsprogs-1.45.6-e2fsck-fix-file-systems-with-an-overly-large-s_first.patch
+Patch59: e2fsprogs-1.45.6-resize2fs-disable-the-meta_bg-feature-if-necessary.patch
+Patch60: e2fsprogs-1.45.6-tests-make-sure-MKE2FS_FIRST_META_BG-is-unset-while-.patch
+Patch61: e2fsprogs-1.45.6-tests-add-f_first_meta_bg_too_big-test.patch
+Patch62: e2fsprogs-1.45.6-tests-add-the-r_meta_bg_shrink-test.patch
 
 Url: http://e2fsprogs.sourceforge.net/
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
@@ -259,11 +273,24 @@ It was originally inspired by the Multics SubSystem library.
 %patch48 -p1
 %patch49 -p1
 %patch50 -p1
+%patch51 -p1
+%patch52 -p1
+%patch53 -p1
+%patch54 -p1
+%patch55 -p1
+%patch56 -p1
+%patch57 -p1
+%patch58 -p1
+%patch59 -p1
+%patch60 -p1
+%patch61 -p1
+%patch62 -p1
 
 %build
 %configure --enable-elf-shlibs --enable-nls --disable-uuidd --disable-fsck \
 	   --disable-e2initrd-helper --disable-libblkid --disable-libuuid \
 	   --with-root-prefix=/usr
+
 # Disable some instructions on ppc build of libext2fs; see bug #1074604
 # and e2fsprogs-1.42.9-no-ppc-altivec.patch
 %ifarch ppc
@@ -305,6 +332,8 @@ rm -rf tests/r_ext4_small_bg
 # but either this test or the build environment. Anyway it's
 # blocking release of a hotfix so let's remove it for now.
 rm -rf tests/f_mmp
+# Copy the image.gz for the f_first_meta_bg_too_big test to it's place
+cp --force %{SOURCE3} tests/f_first_meta_bg_too_big/image.gz
 make check
 
 %clean
@@ -451,6 +480,17 @@ exit 0
 %{_libdir}/pkgconfig/ss.pc
 
 %changelog
+* Tue Jul 07 2020 Lukas Czerner <lczerner@redhat.com> 1.45.6-19
+- fix issues with meta_bg when resizing file system (#1849718)
+
+* Wed May 06 2020 Lukas Czerner <lczerner@redhat.com> 1.42.9-18
+- fix out-of-bounds write on corrupted fs (#1797731)
+- fix out-of-bounds write on corrupted fs (#1768710)
+- fix e2fsprogs creating corrupted meta image (#1711880)
+- fix typo in ext4 man page (#1720130)
+- provide easy metod for creating compatible rhel6 fs (#1780277)
+- better handling of trivial dir link count problem (#1820048)
+
 * Mon Nov 18 2019 Lukas Czerner <lczerner@redhat.com> 1.42.9-17
 - fix resizing large file systems when block size != page size (#1771515)
 

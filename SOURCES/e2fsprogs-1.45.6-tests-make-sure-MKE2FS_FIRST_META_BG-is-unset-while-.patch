@@ -1,0 +1,29 @@
+From 00b5f688f0d5df5913ea25e3481946c8191d826d Mon Sep 17 00:00:00 2001
+From: Theodore Ts'o <tytso@mit.edu>
+Date: Sat, 9 Aug 2014 13:02:36 -0400
+Subject: [PATCH 3/5] tests: make sure MKE2FS_FIRST_META_BG is unset while
+ running tests
+
+If the developer has set the MKE2FS_FIRST_META_BG environment
+variable, this can cause test failures.
+
+Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+---
+ tests/test_config | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/tests/test_config b/tests/test_config
+index 67896562..1872e5c8 100644
+--- a/tests/test_config
++++ b/tests/test_config
+@@ -32,6 +32,7 @@ E2FSCK_CONFIG=/dev/null
+ export E2FSCK_CONFIG
+ MKE2FS_CONFIG=./mke2fs.conf
+ export MKE2FS_CONFIG
++unset MKE2FS_FIRST_META_BG
+ E2FSPROGS_SKIP_PROGRESS=yes
+ export E2FSPROGS_SKIP_PROGRESS
+ EXT2FS_NO_MTAB_OK=yes
+-- 
+2.21.3
+
