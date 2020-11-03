@@ -1,7 +1,7 @@
-From e571c0f64fe02f09472a1011b3f129f94b3ec4ed Mon Sep 17 00:00:00 2001
+From b46e1de31f31b9564445a094e1c9cb592062868c Mon Sep 17 00:00:00 2001
 From: Lukas Czerner <lczerner@redhat.com>
 Date: Wed, 18 Dec 2019 11:03:37 +0100
-Subject: [PATCH] man: Add note about RHEL8 supported features and mount
+Subject: [PATCH 4/7] man: Add note about RHEL8 supported features and mount
  options
 
 Signed-off-by: Lukas Czerner <lczerner@redhat.com>
@@ -70,7 +70,7 @@ index 1db61a5f..39b1412e 100644
  A file system formatted for ext2, ext3, or ext4 can have some
  collection of the following file system feature flags enabled.  Some of
 diff --git a/misc/mke2fs.8.in b/misc/mke2fs.8.in
-index 5bcee25e..8297bc5b 100644
+index e6bfc6d6..6106342b 100644
 --- a/misc/mke2fs.8.in
 +++ b/misc/mke2fs.8.in
 @@ -204,6 +204,54 @@ overridden by the options listed below, are controlled by the
@@ -129,5 +129,5 @@ index 5bcee25e..8297bc5b 100644
  .TP
  .BI \-b " block-size"
 -- 
-2.21.1
+2.21.3
 

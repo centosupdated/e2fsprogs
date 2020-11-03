@@ -1,7 +1,7 @@
-From 48101b992aa733fe97bfefe2e43a29fca9e65748 Mon Sep 17 00:00:00 2001
+From 1c25e64066e861f273b785b06ef3bc7636552eab Mon Sep 17 00:00:00 2001
 From: Lukas Czerner <lczerner@redhat.com>
 Date: Tue, 14 Jan 2020 09:49:19 +0100
-Subject: [PATCH 1/2] Revert "libext2fs: revamp bitmap types to fix LTO
+Subject: [PATCH 5/7] Revert "libext2fs: revamp bitmap types to fix LTO
  warnings"
 
 This reverts commit 83d9ffccf3ee6ad4e165eeb6912acf1f6149be28 because it
@@ -19,10 +19,10 @@ Signed-off-by: Lukas Czerner <lczerner@redhat.com>
  7 files changed, 173 insertions(+), 256 deletions(-)
 
 diff --git a/lib/ext2fs/bitmaps.c b/lib/ext2fs/bitmaps.c
-index e25db2c6..84021917 100644
+index 834a3962..e0b1f7cd 100644
 --- a/lib/ext2fs/bitmaps.c
 +++ b/lib/ext2fs/bitmaps.c
-@@ -125,7 +125,6 @@ errcode_t ext2fs_allocate_subcluster_bitmap(ext2_filsys fs,
+@@ -126,7 +126,6 @@ errcode_t ext2fs_allocate_subcluster_bitmap(ext2_filsys fs,
  {
  	__u64			start, end, real_end;
  	ext2fs_generic_bitmap	bmap;
@@ -30,7 +30,7 @@ index e25db2c6..84021917 100644
  	errcode_t		retval;
  
  	EXT2_CHECK_MAGIC(fs, EXT2_ET_MAGIC_EXT2FS_FILSYS);
-@@ -148,15 +147,14 @@ errcode_t ext2fs_allocate_subcluster_bitmap(ext2_filsys fs,
+@@ -149,15 +148,14 @@ errcode_t ext2fs_allocate_subcluster_bitmap(ext2_filsys fs,
  					   end, real_end, descr, &bmap);
  	if (retval)
  		return retval;
@@ -459,7 +459,7 @@ index de334548..d8c7a3c3 100644
  };
  
 diff --git a/lib/ext2fs/ext2fs.h b/lib/ext2fs/ext2fs.h
-index 59fd9742..c50a67cf 100644
+index 4b7c836a..ba83534c 100644
 --- a/lib/ext2fs/ext2fs.h
 +++ b/lib/ext2fs/ext2fs.h
 @@ -111,14 +111,9 @@ typedef struct struct_ext2_filsys *ext2_filsys;
@@ -481,7 +481,7 @@ index 59fd9742..c50a67cf 100644
  #define EXT2_FIRST_INODE(s)	EXT2_FIRST_INO(s)
  
 diff --git a/lib/ext2fs/gen_bitmap.c b/lib/ext2fs/gen_bitmap.c
-index c94c21b6..674baa3e 100644
+index 1536d4b3..b545ed7f 100644
 --- a/lib/ext2fs/gen_bitmap.c
 +++ b/lib/ext2fs/gen_bitmap.c
 @@ -28,7 +28,7 @@
@@ -1417,5 +1417,5 @@ index 6e4d8b71..47ba2baf 100644
  
  	return ENOENT;
 -- 
-2.21.1
+2.21.3
 

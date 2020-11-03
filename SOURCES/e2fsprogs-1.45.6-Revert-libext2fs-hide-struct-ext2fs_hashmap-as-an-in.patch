@@ -1,7 +1,7 @@
-From cff7039936d361a0ab1d76ef0c12b681f3be9172 Mon Sep 17 00:00:00 2001
+From cdbe6f07c929b0c9a80b7fbeb61b3a9f66015085 Mon Sep 17 00:00:00 2001
 From: Lukas Czerner <lczerner@redhat.com>
 Date: Tue, 14 Jan 2020 09:49:31 +0100
-Subject: [PATCH 2/2] Revert "libext2fs: hide struct ext2fs_hashmap as an
+Subject: [PATCH 6/7] Revert "libext2fs: hide struct ext2fs_hashmap as an
  internal implementation detail"
 
 This reverts commit ef54444e6d1da4b464c11e749c9643ed945a770b
@@ -82,5 +82,5 @@ index dcfa7455..656d3d90 100644
  
  struct ext2fs_hashmap *ext2fs_hashmap_create(
 -- 
-2.21.1
+2.21.3
 

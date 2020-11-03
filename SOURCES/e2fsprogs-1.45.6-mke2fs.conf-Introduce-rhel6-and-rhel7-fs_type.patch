@@ -1,7 +1,7 @@
-From 541e51dcf19433838aba7de11e6f3f124e6ef4da Mon Sep 17 00:00:00 2001
+From 42e4b2148a42ce35d5bc86586341a887928ec4dc Mon Sep 17 00:00:00 2001
 From: Lukas Czerner <lczerner@redhat.com>
 Date: Tue, 17 Dec 2019 11:24:31 +0100
-Subject: [PATCH] mke2fs.conf: Introduce rhel6 and rhel7 fs_type
+Subject: [PATCH 3/7] mke2fs.conf: Introduce rhel6 and rhel7 fs_type
 
 Signed-off-by: Lukas Czerner <lczerner@redhat.com>
 ---
@@ -30,5 +30,5 @@ index 01e35cf8..a533b210 100644
  		blocksize = 1024
  		inode_size = 128
 -- 
-2.21.1
+2.21.3
 

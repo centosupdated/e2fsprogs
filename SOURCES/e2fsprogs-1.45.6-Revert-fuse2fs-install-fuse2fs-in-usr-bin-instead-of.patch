@@ -1,7 +1,7 @@
-From 6499a3eef9583d893a442372e1567d74ce5a045b Mon Sep 17 00:00:00 2001
+From f2bb71bdbedf33f4fae4e1402ec23fe58eece1a7 Mon Sep 17 00:00:00 2001
 From: Lukas Czerner <lczerner@redhat.com>
 Date: Sun, 15 Dec 2019 14:39:46 +0100
-Subject: [PATCH] Revert "fuse2fs: install fuse2fs in /usr/bin instead of
+Subject: [PATCH 2/7] Revert "fuse2fs: install fuse2fs in /usr/bin instead of
  /usr/sbin"
 
 This reverts commit b71150355dca5409cf8e82a7e715e459a795bbf8.
@@ -19,7 +19,7 @@ index 2ed4c3c0..cd37a70e 100644
 +/usr/sbin/fuse2fs
  /usr/share/man/man1/fuse2fs.1
 diff --git a/misc/Makefile.in b/misc/Makefile.in
-index f2554446..22c98489 100644
+index 9f2a8939..216fc771 100644
 --- a/misc/Makefile.in
 +++ b/misc/Makefile.in
 @@ -35,7 +35,7 @@ INSTALL = @INSTALL@
@@ -41,5 +41,5 @@ index f2554446..22c98489 100644
  UMANPAGES+=	@FUSE_CMT@ fuse2fs.1
  
 -- 
-2.21.0
+2.21.3
 
