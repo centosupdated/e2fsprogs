@@ -1,7 +1,7 @@
 Summary: Utilities for managing ext2, ext3, and ext4 file systems
 Name: e2fsprogs
 Version: 1.45.6
-Release: 2%{?dist}
+Release: 3%{?dist}
 
 # License tags based on COPYING file distinctions for various components
 License: GPLv2
@@ -323,6 +323,9 @@ exit 0
 %{_libdir}/pkgconfig/ss.pc
 
 %changelog
+* Thu Jan 27 2022 Lukas Czerner <lczerner@redhat.com> 1.45.6-3
+- Rebuild to ship libss-devel package (#1947449)
+
 * Thu Jun 17 2021 Lukas Czerner <lczerner@redhat.com> 1.45.6-2
 - Fix internal configuration pseudo file (#1889464)
 
