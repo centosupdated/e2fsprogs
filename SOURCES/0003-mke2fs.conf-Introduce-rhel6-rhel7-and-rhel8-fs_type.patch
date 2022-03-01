@@ -1,7 +1,7 @@
-From 33a934794b80d1e43ffd7f15ef986b4eb8dfee9e Mon Sep 17 00:00:00 2001
+From bab98a0c110b6351634547821c337c2c26167061 Mon Sep 17 00:00:00 2001
 From: Lukas Czerner <lczerner@redhat.com>
 Date: Tue, 17 Dec 2019 11:24:31 +0100
-Subject: [PATCH 4/4] mke2fs.conf: Introduce rhel6, rhel7 and rhel8 fs_type
+Subject: [PATCH] mke2fs.conf: Introduce rhel6, rhel7 and rhel8 fs_type
 
 Signed-off-by: Lukas Czerner <lczerner@redhat.com>
 ---
@@ -9,12 +9,12 @@ Signed-off-by: Lukas Czerner <lczerner@redhat.com>
  1 file changed, 14 insertions(+)
 
 diff --git a/misc/mke2fs.conf.in b/misc/mke2fs.conf.in
-index 01e35cf8..9a4804fb 100644
+index 05680992..b3345862 100644
 --- a/misc/mke2fs.conf.in
 +++ b/misc/mke2fs.conf.in
-@@ -14,6 +14,20 @@
+@@ -13,6 +13,20 @@
+ 	ext4 = {
  		features = has_journal,extent,huge_file,flex_bg,metadata_csum,64bit,dir_nlink,extra_isize
- 		inode_size = 256
  	}
 +	rhel6_ext4 = {
 +		features = has_journal,extent,huge_file,flex_bg,uninit_bg,dir_nlink,extra_isize
@@ -32,7 +32,7 @@ index 01e35cf8..9a4804fb 100644
 +	}
  	small = {
  		blocksize = 1024
- 		inode_size = 128
+ 		inode_ratio = 4096
 -- 
 2.31.1
 

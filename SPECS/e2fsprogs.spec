@@ -1,11 +1,18 @@
 Summary: Utilities for managing ext2, ext3, and ext4 file systems
 Name: e2fsprogs
-Version: 1.46.2
+Version: 1.46.5
 Release: 2%{?dist}
 
 # License tags based on COPYING file distinctions for various components
 License: GPLv2
 Source0: https://www.kernel.org/pub/linux/kernel/people/tytso/%{name}/v%{version}/%{name}-%{version}.tar.xz
+Source1: https://www.kernel.org/pub/linux/kernel/people/tytso/%{name}/v%{version}/%{name}-%{version}.tar.sign
+# GPG key fetched from https://thunk.org/tytso/tytso-key.asc
+# which was linked from https://thunk.org/tytso/
+# Also verified fingerprint matches on https://www.kernel.org/doc/wot/tytso.html
+# note that the GPG key linked off his MIT page is likely old, and is *not* the
+# same as the above key ( http://web.mit.edu/tytso/www/home.html )
+Source2: tytso-key.asc
 
 Url: http://e2fsprogs.sourceforge.net/
 Requires: e2fsprogs-libs%{?_isa} = %{version}-%{release}
@@ -27,6 +34,9 @@ BuildRequires: gettext
 BuildRequires: multilib-rpm-config
 BuildRequires: systemd
 BuildRequires: make
+
+# For gpg verifying the source tarball
+BuildRequires: gnupg2 xz
 
 Patch0:	0001-Remove-local-PATH.patch
 Patch1:	0002-man-Add-note-about-RHEL9-supported-features-and-moun.patch
@@ -157,6 +167,7 @@ which means that it can only be done on file systems that are on a lvm
 managed device with some free space available in respective volume group.
 
 %prep
+xzcat '%{SOURCE0}' | %{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data=-
 %setup -q
 
 %patch0 -p1
@@ -190,7 +201,7 @@ chmod +w %{buildroot}%{_libdir}/*.a
 %find_lang %{name}
 
 %check
-make fullcheck
+make PRINT_FAILED=yes fullcheck
 
 %ldconfig_scriptlets libs
 
@@ -332,6 +343,12 @@ make fullcheck
 %{_udevdir}/96-e2scrub.rules
 
 %changelog
+* Thu Jan 20 2022 Lukas Czerner <lczerner@redhat.com> - 1.46.5-2
+- Rebuild, no changes
+
+* Thu Jan 20 2022 Lukas Czerner <lczerner@redhat.com> - 1.46.5-1
+- New upstream release
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 1.46.2-2
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
