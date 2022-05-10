@@ -1,7 +1,7 @@
 Summary: Utilities for managing ext2, ext3, and ext4 file systems
 Name: e2fsprogs
 Version: 1.45.6
-Release: 2%{?dist}
+Release: 4%{?dist}
 
 # License tags based on COPYING file distinctions for various components
 License: GPLv2
@@ -35,6 +35,9 @@ Patch4: e2fsprogs-1.45.6-Revert-libext2fs-revamp-bitmap-types-to-fix-LTO-warn.pa
 Patch5: e2fsprogs-1.45.6-Revert-libext2fs-hide-struct-ext2fs_hashmap-as-an-in.patch
 Patch6: e2fsprogs-1.45.6-ext2fs-fix-ABI-change-in-the-struct_ext2_filsys-stru.patch
 Patch7: e2fsprogs-1.45.6-mke2fs-Escape-double-quotes-when-parsing-mke2fs.conf.patch
+Patch8: 0001-reisze2fs-sanity-check-free-block-group-counts-when-.patch
+Patch9: 0001-tests-support-older-versions-of-timeout-in-r_corrupt.patch
+Patch10: 0001-tests-specify-inode-size-in-r_corrupt_fs.patch
 
 %description
 The e2fsprogs package contains a number of utilities for creating,
@@ -161,6 +164,9 @@ It was originally inspired by the Multics SubSystem library.
 %patch5 -p1
 %patch6 -p1
 %patch7 -p1
+%patch8 -p1
+%patch9 -p1
+%patch10 -p1
 
 %build
 %configure CFLAGS="$RPM_OPT_FLAGS -fno-strict-aliasing" \
@@ -323,6 +329,12 @@ exit 0
 %{_libdir}/pkgconfig/ss.pc
 
 %changelog
+* Wed Feb 16 2022 Lukas Czerner <lczerner@redhat.com> 1.45.6-4
+- Sanity check free block group counts when calculating minimum size (#2054129)
+
+* Thu Jan 27 2022 Lukas Czerner <lczerner@redhat.com> 1.45.6-3
+- Rebuild to ship libss-devel package (#1947449)
+
 * Thu Jun 17 2021 Lukas Czerner <lczerner@redhat.com> 1.45.6-2
 - Fix internal configuration pseudo file (#1889464)
 
