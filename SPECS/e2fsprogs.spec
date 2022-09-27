@@ -1,7 +1,7 @@
 Summary: Utilities for managing ext2, ext3, and ext4 file systems
 Name: e2fsprogs
 Version: 1.46.5
-Release: 2%{?dist}
+Release: 3%{?dist}
 
 # License tags based on COPYING file distinctions for various components
 License: GPLv2
@@ -41,6 +41,7 @@ BuildRequires: gnupg2 xz
 Patch0:	0001-Remove-local-PATH.patch
 Patch1:	0002-man-Add-note-about-RHEL9-supported-features-and-moun.patch
 Patch2:	0003-mke2fs.conf-Introduce-rhel6-rhel7-and-rhel8-fs_type.patch
+Patch3: e2fsprogs-libext2fs-add-sanity-check-to-extent-manipulation.patch
 
 %description
 The e2fsprogs package contains a number of utilities for creating,
@@ -173,6 +174,7 @@ xzcat '%{SOURCE0}' | %{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}
 %patch0 -p1
 %patch1 -p1
 %patch2 -p1
+%patch3 -p1
 
 # Remove flawed tests
 rm -rf tests/m_rootdir_acl
@@ -343,6 +345,9 @@ make PRINT_FAILED=yes fullcheck
 %{_udevdir}/96-e2scrub.rules
 
 %changelog
+* Fri May 13 2022 Lukas Czerner <lczerner@redhat.com> 1.46.5-3
+- Add sanity check to extent manipulation (#2073549)
+
 * Thu Jan 20 2022 Lukas Czerner <lczerner@redhat.com> - 1.46.5-2
 - Rebuild, no changes
 
